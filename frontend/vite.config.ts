@@ -7,6 +7,8 @@ const apiPort = Number(process.env.ACCOUNTABLE_API_PORT ?? 8000)
 
 export default defineConfig({
   plugins: [react()],
+  // A cache of their own too, so the tests can run while the app is open.
+  cacheDir: process.env.ACCOUNTABLE_WEB_PORT ? 'node_modules/.vite-e2e' : undefined,
   server: {
     port,
     strictPort: true,
@@ -14,6 +16,8 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    // A leftover test.only would skip the rest, so it fails the run.
+    allowOnly: false,
     setupFiles: './src/test-setup.ts',
     include: ['src/**/*.test.{ts,tsx}'],
   },

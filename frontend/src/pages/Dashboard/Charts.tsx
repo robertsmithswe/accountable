@@ -34,7 +34,7 @@ export function RevenueChart({ months }: { months: Months }) {
       <h2>Revenue won by month</h2>
       <div className="chart">
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={months} margin={{ top: 28, right: 28, bottom: 0, left: 0 }}>
+          <ComposedChart data={months} margin={{ top: 26, right: 0, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} stroke={GRID} />
             <XAxis
               dataKey="month"
@@ -42,17 +42,19 @@ export function RevenueChart({ months }: { months: Months }) {
               tick={TICK}
               tickLine={false}
               axisLine={false}
-              tickMargin={10}
+              height={28}
+              tickMargin={8}
               interval={0}
-              padding={{ left: 14, right: 14 }}
+              padding={{ left: 12, right: 34 }}
             />
             <YAxis
               tickFormatter={usdShort}
-              tick={TICK}
+              tick={{ ...TICK, textAnchor: 'start' }}
               tickLine={false}
               axisLine={false}
+              tickMargin={42}
               ticks={[0, top / 2, top]}
-              width={58}
+              width={48}
               domain={[0, top]}
             />
             <Tooltip
@@ -100,14 +102,15 @@ export const DealsChart = ({ months }: { months: Months }) => (
     <h2>Deals won by month</h2>
     <div className="chart">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={months} margin={{ top: 24, right: 0, bottom: 0, left: 0 }}>
+        <BarChart data={months} margin={{ top: 22, right: 0, bottom: 0, left: 0 }} barCategoryGap="20%">
           <XAxis
             dataKey="month"
             tickFormatter={(m: string) => formatMonth(m)[0]}
             tick={TICK}
             tickLine={false}
             axisLine={{ stroke: '#CDD8DB' }}
-            tickMargin={8}
+            height={28}
+            tickMargin={6}
             interval={0}
           />
           <YAxis hide allowDecimals={false} domain={[0, 'dataMax']} />
@@ -124,7 +127,7 @@ export const DealsChart = ({ months }: { months: Months }) => (
             maxBarSize={24}
             isAnimationActive={false}
           >
-            <LabelList dataKey="deals" position="top" style={LABEL} />
+            <LabelList dataKey="deals" position="top" offset={7} style={LABEL} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>

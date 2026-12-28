@@ -19,10 +19,9 @@ import type { Deal, Stage } from '../../api/types'
 import { cardBelow, placeCard, toColumns, type Columns } from '../../lib/board'
 import { isOpen, stageIndex, stageInfo, STAGES } from '../../lib/stages'
 import { CardFace } from './Card'
-import { Column } from './Column'
+import { Column, SHOW_MORE } from './Column'
 
 const FIRST_CLOSED = 5
-const SHOW_MORE = 20
 
 /** Cards have a deal's id. An empty column is a drop target with its stage's id. */
 const isStage = (id: UniqueIdentifier): id is Stage => typeof id === 'string'
@@ -108,7 +107,7 @@ export function Board(props: {
     <DndContext
       sensors={sensors}
       collisionDetection={nearestCardInColumn}
-      measuring={{ droppable: { strategy: MeasuringStrategy.Always } }}
+      measuring={{ droppable: { strategy: MeasuringStrategy.WhileDragging } }}
       accessibility={{
         announcements: announce((id) => byId.get(Number(id))?.name ?? '', stageOf),
         screenReaderInstructions: {

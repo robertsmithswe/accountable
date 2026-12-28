@@ -92,7 +92,7 @@ test('cards can go into an empty column, and below the last card showing', async
   // Won shows 5 of its 27 cards. One dropped below the fifth goes sixth, and stays in view.
   const names = cardNames(page, 'Won')
   await expect(names).toHaveCount(5)
-  const showMore = column(page, 'Won').getByRole('button', { name: /Show more/ })
+  const showMore = column(page, 'Won').getByRole('button', { name: /Show \d+ more/ })
   await drag(page, card(page, 'Client portal'), showMore)
   await expect(names).toHaveCount(6)
   await expect(names.nth(5)).toHaveText('Client portal')

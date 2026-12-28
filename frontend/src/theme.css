@@ -174,12 +174,13 @@ dl > div { min-width: 0; }
 .kpis .panel { padding: 16px 18px; }
 .kpis .num { font-size: 23px; margin: 3px 0 1px; }
 .revenue { grid-column: span 2; }
-.deals-won .chart { margin-top: 6px; min-height: 236px; }
+.deals-won .chart { margin-top: 14px; min-height: 250px; }
 .recent li { display: flex; gap: 11px; margin-top: 13px; }
 .recent li > span { margin-top: 1px; }
-.recent a { min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.recent a > :first-child { line-height: 1.35; }
+.recent a { min-width: 0; overflow-wrap: anywhere; }
 .nowrap { white-space: nowrap; }
-.funnel li { position: relative; display: grid; grid-template-columns: 80px minmax(0, 1fr) 58px; gap: 10px; align-items: center; margin-top: 15px; }
+.funnel li { position: relative; display: grid; grid-template-columns: 86px minmax(0, 1fr) 58px; gap: 10px; align-items: center; margin-top: 15px; }
 .funnel i { display: block; height: 20px; border-radius: 0 4px 4px 0; }
 .funnel .num { text-align: right; }
 .tip { background: var(--ink); color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; white-space: nowrap; }
@@ -192,7 +193,7 @@ dl > div { min-width: 0; }
 .board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .col { background: var(--column); border-radius: 16px; padding: 12px 10px; }
 .col header { padding: 2px 4px 10px; }
-.col h2 { font-size: 14.5px; }
+.col h2 { font-size: 14.5px; font-weight: 700; }
 .col header .num { font-size: 12.5px; margin-top: 5px; }
 .card-slot { margin-bottom: 8px; border-radius: 11px; cursor: grab; touch-action: manipulation; }
 .card-slot.dragging { opacity: 0.35; }

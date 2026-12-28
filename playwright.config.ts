@@ -12,6 +12,8 @@ export default defineConfig({
   // One shared database, so one test at a time.
   workers: 1,
   fullyParallel: false,
+  // A leftover test.only would skip the rest, so it fails the run.
+  forbidOnly: true,
   reporter: 'list',
   timeout: 45_000,
   use: {

@@ -29,6 +29,11 @@ Install [Node.js](https://nodejs.org) 24 or later and [uv](https://docs.astral.s
 - An activity dated in the future is left out of the dashboard's recent activity until then.
 - Changing the main contact of a deal that's already won doesn't change either contact's status.
 - "Show more" on Won and Lost adds 20 cards at a time.
+- The dashboard and pipeline were compared with mockup 1 by measuring both in Chrome with the same data. These differences are deliberate:
+  - The spec asks for the last 12 months, the button that shows the rest of the follow-ups, "Add deal" on Won and Lost, and five cards in those columns. Their totals cover every deal, so they say "All time".
+  - Checkbox outlines are darker than the mockup's, so they are easier to see.
+  - The sidebar stays in view when a page scrolls.
+  - The revenue chart is shorter when there are few follow-ups beside it.
 
 ## Still to do
 
@@ -38,4 +43,4 @@ Install [Node.js](https://nodejs.org) 24 or later and [uv](https://docs.astral.s
 
 - Only tried on Windows. Mac and Linux should work, but nobody has checked.
 - There's no way yet to change the database's layout and keep the data. The first change that alters a table needs one.
-- With 500 open deals on the board, a dropped card's totals take about a fifth of a second to change.
+- With 500 open deals on the board, a dropped card's totals take about 0.3 seconds to change. React's development build, which `npm run dev` uses, causes most of that: its production build takes about 0.08 seconds.

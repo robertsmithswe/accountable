@@ -1,12 +1,12 @@
-import { Briefcase, Building2, ChartColumn, SquareKanban, UserRound } from 'lucide-react'
 import { NavLink } from 'react-router'
+import { ContactsIcon, DashboardIcon, DealsIcon, OrganizationsIcon, PipelineIcon } from './icons'
 
 const SECTIONS = [
-  { to: '/', label: 'Dashboard', Icon: ChartColumn },
-  { to: '/organizations', label: 'Organizations', Icon: Building2 },
-  { to: '/contacts', label: 'Contacts', Icon: UserRound },
-  { to: '/deals', label: 'Deals', Icon: Briefcase },
-  { to: '/pipeline', label: 'Pipeline', Icon: SquareKanban },
+  { to: '/', label: 'Dashboard', Icon: DashboardIcon },
+  { to: '/organizations', label: 'Organizations', Icon: OrganizationsIcon },
+  { to: '/contacts', label: 'Contacts', Icon: ContactsIcon },
+  { to: '/deals', label: 'Deals', Icon: DealsIcon },
+  { to: '/pipeline', label: 'Pipeline', Icon: PipelineIcon },
 ]
 
 export const Sidebar = () => (

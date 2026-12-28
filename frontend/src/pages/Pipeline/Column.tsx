@@ -7,6 +7,9 @@ import { usd, usdWhole } from '../../lib/money'
 import { isOpen, stageInfo } from '../../lib/stages'
 import { Card } from './Card'
 
+/** How many cards the button on Won and Lost adds. */
+export const SHOW_MORE = 20
+
 export function Column(props: {
   stage: Stage
   /** Every deal in the column, for its totals. */
@@ -45,7 +48,7 @@ export function Column(props: {
       </SortableContext>
       {!isOpen(stage) && hidden > 0 && (
         <button className="add" onClick={props.onShowMore}>
-          Show more ({hidden})
+          Show {Math.min(hidden, SHOW_MORE)} more
         </button>
       )}
       <button className="add" onClick={props.onAdd}>
