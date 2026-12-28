@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accountable mockup 2: Big picture</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 2. Big picture: top navigation, one large figure and a full-width revenue chart */
+.wrap{max-width:1440px;margin:auto;padding:18px 32px 36px}
+.top{background:var(--ink);color:#fff;border-radius:18px;padding:10px 12px 10px 24px;display:flex;align-items:center;gap:36px;margin-bottom:22px}
+.logo{font-size:19px;font-weight:700;letter-spacing:-.02em}nav{display:flex;gap:4px;flex:1}nav a{padding:9px 15px;border-radius:10px;color:var(--mist);font-weight:500}nav svg{display:none}nav a.on{background:#fff;color:var(--ink);font-weight:600}
+.panel{border-radius:22px;padding:24px 28px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:18px}
+.hero{display:grid;grid-template-columns:300px 1fr;gap:36px;padding:30px 32px}.big{font-size:52px;font-weight:600;letter-spacing:-.06em;line-height:1.1;margin:4px 0 22px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0}.stat .num{font-size:18px}
+.seg{display:flex;gap:2px;height:28px;margin:16px 0 14px}.seg div{border-radius:4px;padding:0 9px;line-height:28px;font-size:13px;min-width:0}
+.leg{display:grid;grid-template-columns:auto 1fr auto;gap:9px 10px;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;height:226px;margin-top:14px}.steps>div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center}.steps i{display:block;border-radius:6px 6px 0 0;margin:5px auto 8px;width:24px}
+.g2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:18px}
+.tk{display:grid;grid-template-columns:20px 1fr 1fr 92px;gap:14px;align-items:center;padding:9px 0}.tk b{font-weight:600}.tk>:last-child{justify-self:end}
+.pill{border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;background:var(--page);white-space:nowrap}.pill.t{background:var(--gold)}
+.act{display:grid;grid-template-columns:18px 1fr auto;gap:12px;padding:9px 0}.act svg{color:var(--soft)}
+.ph{display:grid;grid-template-columns:auto auto 1fr auto;gap:44px;align-items:end;margin-bottom:18px}.ph>div>.num{font-size:32px;font-weight:600;line-height:1.15}.ph>.seg{margin:0}.ph>.seg>.num{font-size:13px;font-weight:500;line-height:28px}.leg>:nth-child(3n){justify-self:end}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1.3fr)) repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.ch{border-radius:14px;padding:13px 15px;margin-bottom:10px}.ch b{font-size:16px}.ch .num{font-size:19px;margin-top:6px}
+.card{background:#fff;border-radius:14px;padding:14px 15px;margin-bottom:8px;cursor:grab}.card b{font-weight:600;line-height:1.3}.card .num{font-size:14.5px}.card .row{align-items:flex-start}
+.add{width:100%;padding:10px;border-radius:14px;font-weight:600;background:#E2EAEC}
+.mini .card{padding:10px 13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo">Accountable</div><nav aria-label="Main"></nav><button class="btn">Add deal</button></div>
+<section class="view dashboard">
+ <div class="panel hero"><div id="hero"></div><div><h2>Revenue won by month</h2><div id="line"></div></div></div>
+ <div class="g3">
+  <div class="panel"><h2>Open pipeline by stage</h2><div id="open"></div></div>
+  <div class="panel"><h2>Sales funnel</h2><p class="small soft">Value of deals that reached each stage</p><div class="steps" id="funnel"></div></div>
+  <div class="panel"><h2>Deals won by month</h2><div id="bar" style="margin-top:18px"></div></div>
+ </div>
+ <div class="g2">
+  <div class="panel"><div class="row between"><h2>Follow-ups</h2><span class="small soft" id="fc"></span></div><div id="tasks" style="margin-top:8px"></div></div>
+  <div class="panel"><h2>Recent activity</h2><div id="act" style="margin-top:8px"></div></div>
+ </div>
+</section>
+<section class="view pipeline"><div class="ph" id="ph"></div><div class="board" id="board"></div></section>
+</div>
+<script src="shared.js"></script>
+<script>
+$('hero').innerHTML = `<h1 style="font-size:16px;letter-spacing:0">Revenue won in ${YEAR}</h1><div class="num big">${usdK(T.won)}</div>` +
+ [['Deals won', T.nWon], ['Closed deals won', T.winRate + '%'], ['Open pipeline', usd(T.open)], ['Expected revenue', usd(T.exp)]].map(([l, n]) => `<div class="stat"><span class="soft">${l}</span><span class="num">${n}</span></div>`).join('');
+$('open').innerHTML = segBar() + `<div class="leg">${OPEN.map((s, i) => `<i class="dot" style="background:${s.color}"></i><span>${s.name} <span class="soft small">${plural(inStage(i).length, 'deal')}</span></span><span><span class="num">${usd(expected(inStage(i)))}</span> <span class="small soft">expected</span></span>`).join('')}</div>
+ <div class="stat" style="margin-top:14px"><b>Total expected</b><span class="num">${usd(T.exp)}</span></div>`;
+$('funnel').innerHTML = FUNNEL.map(s => `<div data-tip="${s.name}: ${usd(s.value)}"><span class="num">${usdK(s.value)}</span><i style="height:${s.value / FUNNEL[0].value * 165}px;background:${s.color}"></i><span class="small">${s.name}</span></div>`).join('');
+$('fc').textContent = `${due.overdue.length} overdue, ${due.today.length} due today`;
+$('tasks').innerHTML = FOLLOWUPS.slice(0, 6).map(f => { const n = daysLate(f.date);
+ return `<div class="tk"><button class="check" aria-label="Mark done"></button><span><b>${f.type} ${f.who}</b><br><span class="small soft">${f.on}</span></span><span>${f.text}</span>${n > 0 ? `<span class="late">${n} days late</span>` : `<span class="pill ${n ? '' : 't'}">${n ? day(f.date) : 'Today'}</span>`}</div>`; }).join('');
+$('act').innerHTML = ACTIVITY.map(a => `<div class="act">${ICON[a.type]}<span>${a.text}<br><span class="small soft">${a.on}</span></span><span class="small soft">${a.when}</span></div>`).join('');
+$('ph').innerHTML = `<div><h1 style="font-size:15px;letter-spacing:0">Open pipeline</h1><div class="num">${usd(T.open)}</div></div><div><b>Expected revenue</b><div class="num">${usd(T.exp)}</div></div>${segBar()}<div class="late" style="font-size:13px;padding:5px 11px">${T.late} late deals</div>`;
+$('board').innerHTML = STAGES.map((s, i) => { const all = inStage(i), shown = all.filter(d => d.org).slice(0, 5), ink = i > 2 && i < 5 ? '#fff' : '#073B4C';
+ return `<div class="${i > 3 ? 'mini' : ''}"><div class="ch" style="background:${i === 5 ? '#CDD8DB' : s.color};color:${ink}"><div class="row between"><b>${s.name}</b><span class="num" style="font-size:14px;margin:0">${all.length}</span></div><div class="num">${usd(value(all))}</div><div class="small">${i < 4 ? usd(expected(all)) + ' expected' : 'Closed in ' + YEAR}</div></div>` +
+ shown.map(d => `<div class="card"><b>${d.name}</b><div class="small soft">${d.org}</div><div class="row between" style="margin-top:9px"><span class="num">${usd(d.value)}</span>${isLate(d) ? lateTag(d) : `<span class="small soft">${day(d.date).replace(', 2027', '')}</span>`}</div></div>`).join('') +
+ (i < 4 ? '<button class="add">Add deal</button>' : all.length > shown.length ? `<button class="add">Show ${all.length - shown.length} more</button>` : '') + '</div>'; }).join('');
+start(() => { lineChart($('line'), { height: 290 }); barChart($('bar'), { height: 232 }); });
+</script>
+</body>
+</html>

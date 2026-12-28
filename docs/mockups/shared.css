@@ -1,0 +1,22 @@
+/* Brand tokens and basics shared by the three mockups */
+:root{--green:#06D6A0;--gold:#FFC145;--coral:#F78C6B;--blue:#118AB2;--rasp:#EF476F;--ink:#073B4C;--mist:#CDD8DB;
+--page:#F0F4F5;--muted:#48697499;--soft:#4A6872;--grid:#E3EAEC;--green-d:#05694F;--rasp-d:#B4234A;--lost:#8FA3AA}
+*{box-sizing:border-box;margin:0}
+body{background:var(--page);color:var(--ink);font:14px/1.45 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1{font-size:26px;letter-spacing:-.02em;line-height:1.2}h2{font-size:15px;font-weight:600}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.num{font-family:"JetBrains Mono",monospace;font-weight:500;letter-spacing:-.03em}
+.soft{color:var(--soft)}.small{font-size:12.5px}
+.panel{background:#fff;border-radius:16px;padding:20px 22px;min-width:0}
+.btn{background:var(--green);color:var(--ink);font-weight:600;border-radius:10px;padding:10px 16px}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
+.dot{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.late{background:var(--rasp);color:#fff;font-weight:700;font-size:12px;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.check{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 2px #A9BBC1;flex:none}
+.check:hover{background:var(--green)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg{display:block;overflow:visible}svg text{font-family:"JetBrains Mono",monospace;font-size:11.5px;fill:var(--soft)}
+svg .strong{fill:var(--ink);font-weight:600;font-size:13px}
+[data-tip]{cursor:default}.hit{fill:transparent}.hit:hover{fill:#073B4C0D}
+#tip{position:fixed;z-index:9;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;pointer-events:none;opacity:0;white-space:nowrap}
+.view{display:none}body.dashboard .view.dashboard,body.pipeline .view.pipeline{display:block}
