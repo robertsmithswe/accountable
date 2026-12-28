@@ -27,6 +27,17 @@ From any contact or deal you can log an activity (a note, call or email) and giv
 - **Deal**: a potential sale. Name, the organization and the main contact it is with, its stage (New, Qualified, Proposal, Negotiation, Won or Lost), its value in US dollars, its probability of close, and its expected or actual close date. Each stage has a usual probability of close, and a deal takes its new stage's probability when it moves; a probability set by hand is kept until the stage changes.
 - **Activity**: something that happened, or needs to happen, with a contact or deal. Type (note, call or email), the contact or deal it relates to, a description and when it happened, and optionally a follow-up date and whether it's done.
 
+### How records behave
+
+- **Adding a deal**: a new deal needs a name, an organization, a value and an expected close date. The main contact is optional, and the stage and probability start with defaults.
+- **Winning or losing a deal**: moving a deal to Won or Lost sets its close date to today, as its actual close date. The date can be edited afterwards, if the deal closed earlier.
+- **Winning a customer**: when a deal is won, its main contact's status becomes customer. The contact stays a customer if the deal is reopened, and the status can still be changed by hand.
+- **Shared timelines**: a contact's timeline also shows the activities and stage changes of the deals they are the main contact for, each labelled with its deal.
+- **Deleting an organization**: its contacts and deals are kept, with no organization, so the sales history and the dashboard's figures are preserved.
+- **Deleting a contact**: their deals are kept, with no main contact. The activities logged directly on the contact are deleted.
+- **Deleting a deal**: the activities logged on it and its stage changes are deleted.
+- **Before any delete**: the confirmation says what will be unlinked, and how many activities and open follow-ups will be deleted.
+
 ### Sample data
 
 Accountable comes with realistic sample data, so every screen looks alive the first time it starts: organizations across several industries, contacts at every status, deals at every stage (including deals won and lost over the past months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due soon and some overdue.
@@ -46,6 +57,7 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 - It runs locally with one documented command that works on Mac, Linux and Windows, and needs no internet connection to use.
 - Every change is kept: it's still there after a browser refresh, and every time the app starts it shows every change made before.
 - One documented command resets the data to the sample data, to start again from scratch.
+- It stays fast with a small business's data: up to about 500 organizations, 2,000 contacts, 1,000 deals and 10,000 activities.
 - Not in the MVP: sign-in, user accounts or several users; a dark mode or a layout for phones; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data.
 
 ## Success criteria
@@ -58,6 +70,8 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 6. The dashboard's figures match the data, and they reflect a deal marked won or a new follow-up.
 7. Every screen is sharp, modern and professional, and follows the brand. The dashboard is visually stunning, with a line chart, a bar chart and a visual of the pipeline.
 8. Before it's called done, someone has used it end to end in a real browser, the way a salesperson would: every section and every action above, each screen checked by eye, with no errors in the browser's console. Passing tests is necessary, but it isn't enough.
+9. It's fast to use every day: a salesperson can see what needs doing today within 10 seconds of opening Accountable, and can add a deal or log a call in under 30 seconds.
+10. Records behave as described in "How records behave": deleting keeps or removes linked records as its confirmation says, winning a deal sets its close date and makes its main contact a customer, and a deal's activity shows in its main contact's timeline.
 
 ## Open questions
 
